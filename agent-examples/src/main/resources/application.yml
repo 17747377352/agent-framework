@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agent-examples
+  
+  ai:
+    dashscope:
+      api-key: sk-c4d5e9443efa4b148214e19b7ed616b2
+      chat:
+        model: qwen3.5-plus
+
+logging:
+  level:
+    com.agent: DEBUG
