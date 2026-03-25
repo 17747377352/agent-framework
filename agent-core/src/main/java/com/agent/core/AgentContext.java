@@ -155,6 +155,16 @@ public class AgentContext {
     }
     
     /**
+     * 获取最后一次工具执行
+     */
+    public ToolExecution getLastToolExecution() {
+        if (toolExecutions.isEmpty()) {
+            return null;
+        }
+        return toolExecutions.get(toolExecutions.size() - 1);
+    }
+    
+    /**
      * 获取完整对话历史作为文本
      */
     public String getHistoryAsText() {

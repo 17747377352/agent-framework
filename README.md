@@ -24,10 +24,20 @@
 
 ## 技术栈
 
+### 后端
 - **Java**: 17
 - **Spring Boot**: 3.3.2
 - **Spring AI Alibaba**: 1.0.0-M6.1
 - **Maven**: 3.6+
+
+### 前端
+- **Vue 3**: 组合式 API + TypeScript
+- **Element Plus**: UI 组件库
+- **Pinia**: 状态管理
+- **Vite**: 构建工具
+- **Axios**: HTTP 客户端
+- **Marked**: Markdown 渲染
+- **highlight.js**: 代码高亮
 
 ## 项目结构
 
@@ -59,8 +69,16 @@ agent-framework/
 │   ├── MathAgent.java       # 数学解题 Agent（ReAct 示例）
 │   ├── CalculatorTool.java  # 计算器工具
 │   └── AgentExamplesApplication.java
-└── agent-starter/           # Spring Boot Starter
-    └── AgentAutoConfiguration.java
+├── agent-starter/           # Spring Boot Starter
+│   └── AgentAutoConfiguration.java
+└── agent-ui/                # Vue 前端
+    ├── src/
+    │   ├── api/             # API 接口
+    │   ├── components/      # Vue 组件
+    │   ├── stores/          # Pinia 状态管理
+    │   ├── types/           # TypeScript 类型
+    │   └── views/           # 页面视图
+    └── package.json
 ```
 
 ## 快速开始
@@ -94,12 +112,31 @@ logging:
     com.agent: DEBUG
 ```
 
-### 3. 运行示例
+### 3. 运行方式（选择一种）
+
+#### 方式一：一键启动脚本（推荐）
 
 ```bash
-cd agent-examples
-mvn spring-boot:run
+./start.sh
 ```
+
+脚本会自动启动后端（端口 8081）和前端（端口 5173）。
+
+#### 方式二：手动启动
+
+**启动后端：**
+```bash
+mvn spring-boot:run -pl agent-examples
+```
+
+**启动前端：**
+```bash
+cd agent-ui
+npm install  # 首次运行
+npm run dev
+```
+
+访问 http://localhost:5173 打开交互界面
 
 运行成功后将看到：
 ```

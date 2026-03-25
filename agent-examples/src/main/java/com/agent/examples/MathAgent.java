@@ -109,6 +109,7 @@ public class MathAgent extends Agent {
             if (answer != null) {
                 log.info("MathAgent found answer: {}", answer);
                 reactReasoner.addToHistory(context, thought, null, answer);
+                context.setOutput(answer);  // 设置输出到上下文
                 context.finish("answer_found");
                 return answer;
             }

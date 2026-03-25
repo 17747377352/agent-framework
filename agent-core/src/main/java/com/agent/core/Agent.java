@@ -315,6 +315,13 @@ public abstract class Agent {
     }
     
     /**
+     * 获取工具注册表
+     */
+    public ToolRegistry getToolRegistry() {
+        return toolRegistry;
+    }
+    
+    /**
      * 决策结果
      */
     @Getter
